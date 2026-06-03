@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Revenue Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 24px;
+      color: #1f2937;
+    }
+
+    h1 {
+      margin-bottom: 24px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .card-title {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .card-value {
+      font-size: 28px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .positive {
+      color: #059669;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .panel {
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Revenue Dashboard</h1>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-title">Total Revenue</div>
+      <div class="card-value">$12.8M</div>
+      <div class="positive">▲ 14.2% vs last year</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Monthly Revenue</div>
+      <div class="card-value">$1.24M</div>
+      <div class="positive">▲ 8.6% vs last month</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">ARPU</div>
+      <div class="card-value">$482</div>
+      <div class="positive">▲ 3.1% vs last month</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Active Customers</div>
+      <div class="card-value">26,430</div>
+      <div class="positive">▲ 5.3% growth</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Monthly Revenue Trend</h2>
+    <canvas id="revenueChart"></canvas>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('revenueChart');
+
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: [
+          'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+          'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        ],
+        datasets: [{
+          label: 'Revenue',
+          data: [
+            820000, 910000, 980000, 1030000,
+            1120000, 1240000, 1180000, 1260000,
+            1340000, 1420000, 1510000, 1600000
+          ],
+          borderWidth: 3,
+          tension: 0.35
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            ticks: {
+              callback: function(value) {
+                return '$' + (value / 1000000).toFixed(1) + 'M';
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
